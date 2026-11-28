@@ -1,0 +1,18 @@
+# build output
+service_center
+*.o
+*.out
+*.a
+.test_output.txt
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# never commit large data or core dumps
+core
+core.*
+vgcore.*
