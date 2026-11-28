@@ -1,0 +1,102 @@
+======================================================================
+  CSE325 Group 8 - Car Service Center
+  MEMBER 2 - GitHub-এ upload করার নিয়ম
+  তোমার অংশ: Semaphore solution, nosync and buggy_wakeup, customer and mechanic processes, experiment script
+  তোমার ভাগ: 6টা code file, 786 লাইন = 33.3% (তিনজনের সমান)
+======================================================================
+
+zip-এ কী আছে
+------------
+  commit1/   commit2/   commit3/   <- এগুলোর ভেতরের file GitHub-এ যাবে
+  এই txt file                     <- শুধু পড়ার জন্য, upload করবে না
+কোনো file বদলাতে হবে না। যেমন আছে তেমনই upload করবে।
+সবাই নিজের GitHub account থেকে upload করবে, তাই sir commit history-তে
+তিনজনের কাজ আলাদা করে দেখতে পাবেন।
+
+তোমার বাড়তি কাজ
+----------------
+* Member 1-এর পাঠানো invitation accept করো
+  (email-এর link বা github.com/notifications)।
+* তিনজনের upload শেষ হলে experiment চালিয়ে results upload করবে
+  (নিচে "শেষ কাজ" দেখো)।
+
+======================================================================
+উপায় ১: Website দিয়ে (সবচেয়ে সহজ)
+======================================================================
+1. zip unzip করো।
+2. Member 1 তার commit 1 দেওয়ার পর, github.com-এ নিজের account-এ
+   login করে group repository খোলো:
+   https://github.com/<Member1-username>/CSE325-G8-service_center
+3. প্রতিটা commit আলাদা করে, ১ থেকে ৩ ক্রমে:
+     - "Add file" -> "Upload files" চাপো
+       (repository একদম খালি হলে "uploading an existing file" link চাপো)
+     - computer-এ commitN folder খোলো, ভেতরের সব কিছু select করে
+       browser-এ drag করে ছেড়ে দাও (folder সহ, যেমন include/, src/)
+     - নিচে message বক্সে message লেখো -> "Commit changes"
+
+  Commit 1:  commit1 folder খোলো -> ভেতরের সব কিছু select করো -> drag করো
+             message: shop interface, README and nosync baseline
+             (file: README.md, include/shop.h, src/shop_nosync.c)
+  Commit 2:  commit2 folder খোলো -> ভেতরের সব কিছু select করো -> drag করো
+             message: sem: sleeping barber solution with semaphores; customer process
+             (file: src/shop_sem.c, src/customer.c)
+  Commit 3:  commit3 folder খোলো -> ভেতরের সব কিছু select করো -> drag করো
+             message: mechanic process and experiment script
+             (file: src/mechanic.c, scripts/run_experiments.sh)
+
+   একেকটা commit-এর মাঝে কিছুক্ষণ সময় দাও (একসাথে না দিয়ে আলাদা সময়ে
+   দিলে history-তে ভালো দেখায়)।
+
+4. শেষে repository-র "Commits"-এ গিয়ে দেখো তোমার 3টা commit
+   তোমার নামে আছে কিনা।
+
+======================================================================
+উপায় ২: Terminal দিয়ে (Linux / WSL2, চাইলে)
+======================================================================
+একবার:
+  git config --global user.name  "তোমার নাম"
+  git config --global user.email "তোমার-github-email"
+  cd ~/Downloads        (যেখানে zip unzip করেছ)
+  git clone https://github.com/<Member1-username>/CSE325-G8-service_center.git
+  cd CSE325-G8-service_center
+
+তারপর তিনটা commit:
+  cp -r ../CSE325_G8_Member2/commit1/. .
+  git add -A
+  git commit -m "shop interface, README and nosync baseline"
+  git pull --rebase
+  git push
+
+  cp -r ../CSE325_G8_Member2/commit2/. .
+  git add -A
+  git commit -m "sem: sleeping barber solution with semaphores; customer process"
+  git pull --rebase
+  git push
+
+  cp -r ../CSE325_G8_Member2/commit3/. .
+  git add -A
+  git commit -m "mechanic process and experiment script"
+  git pull --rebase
+  git push
+
+(password চাইলে GitHub token দেবে: Settings -> Developer settings ->
+ Personal access tokens -> Tokens (classic) -> "repo" tick)
+
+শেষ কাজ (তিনজনের upload শেষ হলে) - results
+-------------------------------------------
+Linux / WSL2 terminal-এ:
+  git clone https://github.com/<Member1-username>/CSE325-G8-service_center.git
+  cd CSE325-G8-service_center
+  make
+  make test                          (12 লাইন, সব PASS)
+  bash scripts/run_experiments.sh    (প্রায় 3 মিনিট)
+এতে results/ folder-এ CSV file তৈরি হবে।
+Website-এ: results folder-এ ঢুকে "Add file -> Upload files",
+results-এর ভেতরের সব file drag করো, message: "results: E1-E5 from our machine"
+-> Commit changes।
+
+======================================================================
+ক্রম: প্রথমে Member 1 repository বানিয়ে নিজের commit 1 দেবে। এরপর
+তিনজন যেকোনো ক্রমে upload করতে পারবে। সবার file আলাদা, তাই কেউ
+কারো file নষ্ট করবে না।
+======================================================================
