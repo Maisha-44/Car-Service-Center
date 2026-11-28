@@ -1,7 +1,7 @@
 ======================================================================
   CSE325 Group 8 - Car Service Center
-  MEMBER 2 - GitHub-এ upload করার নিয়ম
-  তোমার অংশ: Semaphore solution, nosync and buggy_wakeup, customer and mechanic processes, experiment script
+  MEMBER 3 - GitHub-এ upload করার নিয়ম
+  তোমার অংশ: Monitor library, monitor solution, statistics, CHECK lines, CSV
   তোমার ভাগ: 6টা code file, 786 লাইন = 33.3% (তিনজনের সমান)
 ======================================================================
 
@@ -17,8 +17,7 @@ zip-এ কী আছে
 ----------------
 * Member 1-এর পাঠানো invitation accept করো
   (email-এর link বা github.com/notifications)।
-* তিনজনের upload শেষ হলে experiment চালিয়ে results upload করবে
-  (নিচে "শেষ কাজ" দেখো)।
+* সবার শেষে tag দিয়ে submit করবে (নিচে "শেষ কাজ" দেখো)।
 
 ======================================================================
 উপায় ১: Website দিয়ে (সবচেয়ে সহজ)
@@ -35,14 +34,14 @@ zip-এ কী আছে
      - নিচে message বক্সে message লেখো -> "Commit changes"
 
   Commit 1:  commit1 folder খোলো -> ভেতরের সব কিছু select করো -> drag করো
-             message: shop interface, README and nosync baseline
-             (file: README.md, include/shop.h, src/shop_nosync.c)
+             message: monitor: Hoare monitor library built from semaphores
+             (file: results/.gitkeep, report/screenshots/.gitkeep, include/monitor.h, src/monitor.c)
   Commit 2:  commit2 folder খোলো -> ভেতরের সব কিছু select করো -> drag করো
-             message: sem: sleeping barber solution with semaphores; customer process
-             (file: src/shop_sem.c, src/customer.c)
+             message: stats: timing and bookkeeping for the CHECK lines
+             (file: include/stats.h, src/stats.c)
   Commit 3:  commit3 folder খোলো -> ভেতরের সব কিছু select করো -> drag করো
-             message: mechanic process and experiment script
-             (file: src/mechanic.c, scripts/run_experiments.sh)
+             message: monitor solution and final report with CHECK lines
+             (file: src/shop_monitor.c, src/report.c)
 
    একেকটা commit-এর মাঝে কিছুক্ষণ সময় দাও (একসাথে না দিয়ে আলাদা সময়ে
    দিলে history-তে ভালো দেখায়)।
@@ -61,39 +60,35 @@ zip-এ কী আছে
   cd CSE325-G8-service_center
 
 তারপর তিনটা commit:
-  cp -r ../CSE325_G8_Member2/commit1/. .
+  cp -r ../CSE325_G8_Member3/commit1/. .
   git add -A
-  git commit -m "shop interface, README and nosync baseline"
+  git commit -m "monitor: Hoare monitor library built from semaphores"
   git pull --rebase
   git push
 
-  cp -r ../CSE325_G8_Member2/commit2/. .
+  cp -r ../CSE325_G8_Member3/commit2/. .
   git add -A
-  git commit -m "sem: sleeping barber solution with semaphores; customer process"
+  git commit -m "stats: timing and bookkeeping for the CHECK lines"
   git pull --rebase
   git push
 
-  cp -r ../CSE325_G8_Member2/commit3/. .
+  cp -r ../CSE325_G8_Member3/commit3/. .
   git add -A
-  git commit -m "mechanic process and experiment script"
+  git commit -m "monitor solution and final report with CHECK lines"
   git pull --rebase
   git push
 
 (password চাইলে GitHub token দেবে: Settings -> Developer settings ->
  Personal access tokens -> Tokens (classic) -> "repo" tick)
 
-শেষ কাজ (তিনজনের upload শেষ হলে) - results
--------------------------------------------
-Linux / WSL2 terminal-এ:
-  git clone https://github.com/<Member1-username>/CSE325-G8-service_center.git
-  cd CSE325-G8-service_center
-  make
-  make test                          (12 লাইন, সব PASS)
-  bash scripts/run_experiments.sh    (প্রায় 3 মিনিট)
-এতে results/ folder-এ CSV file তৈরি হবে।
-Website-এ: results folder-এ ঢুকে "Add file -> Upload files",
-results-এর ভেতরের সব file drag করো, message: "results: E1-E5 from our machine"
--> Commit changes।
+শেষ কাজ (Member 2 results upload করার পর) - submit
+--------------------------------------------------
+1. Repository page-এ ডানদিকে "Releases" -> "Create a new release"
+2. "Choose a tag" বক্সে লেখো: v1.0-submission -> "Create new tag"
+3. Title: v1.0-submission  ->  "Publish release"
+4. Repository link submission form-এ জমা দাও:
+   https://github.com/<Member1-username>/CSE325-G8-service_center
+(Deadline: Sun 29 Nov 2026, 11:59 PM)
 
 ======================================================================
 ক্রম: প্রথমে Member 1 repository বানিয়ে নিজের commit 1 দেবে। এরপর
